@@ -10,6 +10,6 @@ export class UserController {
     const userService = new UserService();
     const user = await userService.create(dto);
     const userFormatted = toCreateUserResponse(user);
-    successCreate(res, "User created", userFormatted);
+    successCreate(res, "Usuário criado com sucesso", userFormatted);
   }
 }

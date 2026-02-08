@@ -15,22 +15,22 @@ export class AuthService {
       status: Not(UserStatusEnum.DELETED),
     });
 
-    if (!user) throw new BadRequestError("Invalid email or password");
+    if (!user) throw new BadRequestError("E-mail ou senha inválido");
 
     if (
       user.status === UserStatusEnum.INACTIVE ||
       user.status === UserStatusEnum.DELETED
     ) {
       const statusMessages: Record<string, string> = {
-        [UserStatusEnum.INACTIVE]: "Account is inactive",
-        [UserStatusEnum.DELETED]: "Access denied",
+        [UserStatusEnum.INACTIVE]: "Conta inativa",
+        [UserStatusEnum.DELETED]: "Conta excluida",
       };
       throw new BadRequestError(statusMessages[user.status]);
     }
 
     const isPasswordValid = await bcrypt.compare(dto.password, user.password);
     if (!isPasswordValid)
-      throw new BadRequestError("Invalid email or password");
+      throw new BadRequestError("E-mail ou senha inválido");
 
     const tokenExpiresIn = process.env.JWT_EXPIRES_IN || "1d";
 

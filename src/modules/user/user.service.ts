@@ -15,12 +15,12 @@ export class UserService {
         where: { email: dto.email, status: Not(UserStatusEnum.DELETED) },
       });
       if (emailExists) {
-        throw new Error("Email already exists");
+        throw new Error("E-mail já cadastrado");
       }
     }
 
     if (dto.password !== dto.confirm_password) {
-      throw new Error("Passwords do not match");
+      throw new Error("Senhas diferentes");
     }
 
     const { bcryptRounds } = loadGeneralEnv();

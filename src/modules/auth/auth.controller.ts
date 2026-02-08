@@ -12,7 +12,7 @@ export class AuthController {
     const authService = new AuthService();
     const login = await authService.login(dto);
 
-    successResponse(res, "Login successful", {
+    successResponse(res, "Login realizando com sucesso", {
       user: toLoginResponse(login.user),
       token: login.token,
     });
@@ -20,20 +20,20 @@ export class AuthController {
 
   async logout(req: Request, res: Response) {
     const authHeader = req.headers.authorization;
-    if (!authHeader) throw new BadRequestError("Token not provided");
+    if (!authHeader) throw new BadRequestError("Token não fornecido");
 
     const token = authHeader.split(" ")[1];
-    if (!token) throw new BadRequestError("Token not provided");
+    if (!token) throw new BadRequestError("Token não fornecido");
 
     const authService = new AuthService();
     await authService.invalidateUserLoginToken(token);
 
-    return successResponse(res, "Logout successful", null);
+    return successResponse(res, "Logout realizado com sucesso", null);
   }
 
   async getProfile(req: Request, res: Response) {
     const user = req.user;
     const userResponse = toUserResponse(user);
-    successResponse(res, "Get profile success", userResponse);
+    successResponse(res, "Perfil obtido com sucesso", userResponse);
   }
 }
