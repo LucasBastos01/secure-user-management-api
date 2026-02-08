@@ -26,7 +26,6 @@ async function main() {
   console.log("\n🎉 BOOTSTRAP FINALIZADO COM SUCESSO");
   console.log("============================================================\n");
 
-  // 🔥 ISSO AQUI É O QUE ESTAVA FALTANDO
   await GlobalDataSource.destroy();
 }
 
