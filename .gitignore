@@ -1,0 +1,21 @@
+# Logs
+logs
+*.log
+
+# Dependency directories
+node_modules/
+
+# dotenv environment variable files
+.env
+
+# yarn v2
+*.lock
+yarn.lock
+
+# Docker
+.docker
+package-lock.json
+.vscode-upload.json
+
+# Build output
+dist/
