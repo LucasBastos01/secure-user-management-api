@@ -1,0 +1,144 @@
+type: collection.insomnia.rest/5.0
+name: Secure User Management Api
+meta:
+  id: wrk_b1db3f7a381c4cd891c380fe37397282
+  created: 1770479328885
+  modified: 1770479383838
+collection:
+  - name: Auth
+    meta:
+      id: fld_8cc0cc0991204efabaf56cba5812d593
+      created: 1770479394615
+      modified: 1770479394615
+      sortKey: -1770479394616
+    children:
+      - url: "{{ _.url_api }}/auth/login"
+        name: Login
+        meta:
+          id: req_ccb3bd53a7d04709a107656ef4e0a542
+          created: 1770479412811
+          modified: 1770508183178
+          isPrivate: false
+          sortKey: -1770479412811
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"email": "teste@gmail.com",
+            	"password": "123456"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.1.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url_api }}/auth/logout"
+        name: Logout
+        meta:
+          id: req_2a24b1d05e3b477f828d8f36ea1d4dbc
+          created: 1770479422711
+          modified: 1770508465257
+          isPrivate: false
+          sortKey: -1770479412711
+        method: POST
+        headers:
+          - name: User-Agent
+            value: insomnia/11.1.0
+        authentication:
+          type: bearer
+          token: "{{ _.user.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url_api }}/auth/profile"
+        name: Profile
+        meta:
+          id: req_b4abe4eef465469c9070bc618d07f417
+          created: 1770508225884
+          modified: 1770510989744
+          isPrivate: false
+          sortKey: -1770479412611
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.1.0
+        authentication:
+          type: bearer
+          token: "{{ _.user.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: User
+    meta:
+      id: fld_3c959dea179142aa8c2c490af5ffe101
+      created: 1770479400750
+      modified: 1770479443710
+      sortKey: -1770479400750
+    children:
+      - url: "{{ _.url_api }}/users"
+        name: Create
+        meta:
+          id: req_7c79144112484f0987a95ebc2a150559
+          created: 1770479436007
+          modified: 1770506309891
+          isPrivate: false
+          sortKey: -1770479436007
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Teste",
+            	"email": "teste@gmail.com",
+            	"password": "123456",
+            	"confirm_password": "123456"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.1.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_1f3631ed77b4f0c76e3fde2529fe3efd11f75f6f
+    created: 1770479328893
+    modified: 1770479328893
+environments:
+  name: Localhost
+  meta:
+    id: env_1f3631ed77b4f0c76e3fde2529fe3efd11f75f6f
+    created: 1770479328889
+    modified: 1770564961081
+    isPrivate: false
+  data:
+    url_api: http://localhost:3018
+    user:
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjAxOWMzYTlkLTZjNzMtNzJkYy04ZWY5LTY1OGZjNjQwYTBjNSIsImlhdCI6MTc3MDUwOTkyNSwiZXhwIjoxNzcwNTE4OTI1fQ.Sg5XTunpMLu4CXNyzMUNJmQQhWXwqRwpM7GfqMy09jQ
