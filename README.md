@@ -40,7 +40,7 @@ Antes de executar o projeto, certifique-se de que você tem os seguintes softwar
 1. **Clone o repositório**:
 
    ```bash
-   git clone https://github.com/seu-usuario/secure-user-management-api.git
+   git clone git@github.com:LucasBastos01/secure-user-management-api.git
    cd secure-user-management-api
    ```
 
